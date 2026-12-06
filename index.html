@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimarket System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="main.js" defer></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+   
+</head>
+<body>
+
+    <!-- ==========================================
+         PROTOTIPO 1: INICIO DE SESIÓN
+    =========================================== -->
+    <div id="login-view">
+        <div class="login-container">
+            <div class="login-image">
+                <img src="https://images.unsplash.com/photo-1610832958506-aa56368176cf?q=80&w=1000&auto=format&fit=crop" alt="Frutas y Verduras Minimarket">
+            </div>
+            <div class="login-form-container">
+                <h1 class="login-brand">MINIMARKET</h1>
+                <h2 class="login-subtitle">inicio de sesion</h2>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">usuario</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="username" placeholder="ingrese su usuario" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">contraseña</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="password" placeholder="ingrese su Contraseña" required>
+                            <button type="button" class="toggle-password" id="btn-toggle-pwd" aria-label="Mostrar contraseña">
+                                <i class="ph ph-eye" id="eye-icon"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-action">
+                        <button type="submit" class="btn-login">Iniciar sesión</button>
+                    </div>
+                </form>
+
+                <div class="login-links">
+                    <a href="#" class="link-remember">Recordar contraseña</a>
+                    <p class="link-register">¿Todavía no tienes una cuenta? <a href="#">Regístrate</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         SISTEMA PRINCIPAL
+    =========================================== -->
+    <div id="app-view" class="hidden">
+        
+        <aside class="sidebar">
+            <div class="sidebar-brand">MINIMARKET</div>
+            <ul class="sidebar-menu">
+                <li id="nav-inicio" class="active"><a href="#" onclick="switchView('inicio'); return false;">Inicio</a></li>
+                <li id="nav-productos"><a href="#" onclick="switchView('productos'); return false;">Productos</a></li>
+                <li id="nav-categorias"><a href="#" onclick="switchView('categorias'); return false;">Categorias</a></li>
+                <li id="nav-proveedores"><a href="#" onclick="switchView('proveedores'); return false;">Proveedores</a></li>
+                <li id="nav-clientes"><a href="#" onclick="switchView('clientes'); return false;">Clientes</a></li>
+                <li id="nav-inventario"><a href="#" onclick="switchView('inventario'); return false;">Inventario</a></li>
+                <li id="nav-caja"><a href="#" onclick="switchView('caja'); return false;">Caja / Ventas</a></li>
+                <li id="nav-cierre"><a href="#" onclick="switchView('cierre'); return false;">Cierre de Caja</a></li>
+                <li><a href="#" onclick="logout(); return false;">Cerrar sesión</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <!-- PROTOTIPO 2: INICIO -->
+            <section id="view-inicio">
+                <div class="view-header">
+                    <div class="view-title">RESUMEN DEL DIA</div>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dash-card">
+                        <div class="card-title">ventas del dia</div>
+                        <div class="card-value">$550.000</div>
+                        <div class="card-sub">total ventas</div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="card-title">productos</div>
+                        <div class="card-value">125</div>
+                        <div class="card-sub">registrados</div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="card-title">clientes</div>
+                        <div class="card-value">56</div>
+                        <div class="card-sub">registrados</div>
+                    </div>
+                    <div class="dash-card">
+                        <div class="card-title">stock bajo</div>
+                        <div class="card-value yellow">8</div>
+                        <div class="card-sub">productos</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROTOTIPO 3: PRODUCTOS -->
+            <section id="view-productos" class="hidden">
+                <div class="view-header">
+                    <div class="view-title">Productos &gt; <span>lista</span></div>
+                    <button class="btn-action" onclick="alert('Formulario de Nuevo Producto')"><i class="ph ph-plus"></i> Nuevo Producto</button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar producto....">
+                    <i class="ph ph-magnifying-glass"></i>
+                </div>
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>codigo</th>
+                            <th>Producto</th>
+                            <th>Categoria</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>P001</td>
+                            <td>Arroz premium</td>
+                            <td>Grano</td>
+                            <td>$ 3.000</td>
+                            <td>25</td>
+                            <td class="status-active">Activo</td>
+                            <td>
+                                <button class="btn-icon btn-edit"><i class="ph ph-note-pencil"></i></button>
+                                <button class="btn-icon btn-delete"><i class="ph ph-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>P002</td>
+                            <td>Leche entera</td>
+                            <td>Lácteos</td>
+                            <td>$ 2.500</td>
+                            <td>5</td>
+                            <td class="status-active">Activo</td>
+                            <td>
+                                <button class="btn-icon btn-edit"><i class="ph ph-note-pencil"></i></button>
+                                <button class="btn-icon btn-delete"><i class="ph ph-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>P003</td>
+                            <td>Gaseosa 1.5L</td>
+                            <td>Bebidas</td>
+                            <td>$ 3.500</td>
+                            <td>30</td>
+                            <td class="status-active">Activo</td>
+                            <td>
+                                <button class="btn-icon btn-edit"><i class="ph ph-note-pencil"></i></button>
+                                <button class="btn-icon btn-delete"><i class="ph ph-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>P004</td>
+                            <td>Aceite 1L</td>
+                            <td>Cocina</td>
+                            <td>$ 5.000</td>
+                            <td>2</td>
+                            <td class="status-out">Inactivo</td>
+                            <td>
+                                <button class="btn-icon btn-edit"><i class="ph ph-note-pencil"></i></button>
+                                <button class="btn-icon btn-delete"><i class="ph ph-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>P005</td>
+                            <td>Pan tajado</td>
+                            <td>Panaderia</td>
+                            <td>$ 2.200</td>
+                            <td>15</td>
+                            <td class="status-active">Activo</td>
+                            <td>
+                                <button class="btn-icon btn-edit"><i class="ph ph-note-pencil"></i></button>
+                                <button class="btn-icon btn-delete"><i class="ph ph-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table-footer">
+                    <div>Mostrando 1 a 5 de 125 productos</div>
+                    <div class="pagination">
+                        <button class="active">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>....</button>
+                        <button>25</button>
+                        <button>&gt;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CATEGORIAS -->
+            <section id="view-categorias" class="hidden">
+                <div class="view-header">
+                    <div class="view-title">Categorias &gt; <span>lista</span></div>
+                    <button class="btn-action"><i class="ph ph-plus"></i> Nueva Categoria</button>
+                </div>
+                <p>Módulo para la administración de categorías (RF03).</p>
+            </section>
+
+            <!-- PROVEEDORES -->
+            <section id="view-proveedores" class="hidden">
+                <div class="view-header">
+                    <div class="view-title">Proveedores &gt; <span>lista</span></div>
+                    <button class="btn-action"><i class="ph ph-plus"></i> Nuevo Proveedor</button>
+                </div>
+                <p>Módulo para la gestión de proveedores (RF04).</p>
+            </section>
+
+            <!-- PROTOTIPO 4: CLIENTES -->
+            <section id="view-clientes" class="hidden">
+                <div class="view-header">
+                    <div class="view-title">Clientes &gt; <span>lista</span></div>
+                    <button class="btn-action" onclick="alert('Formulario Nuevo Cliente')"><i class="ph ph-plus"></i> Nuevo Cliente</button>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar cliente....">
+                    <i class="ph ph-magnifying-glass"></i>
+                </div>
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>Documento</th>
+                            <th>Nombre</th>
+                            <th>Telefono</th>
+                            <th>Correo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>12345678</td>
+                            <td>Juan</td>
+                            <td>3128765432</td>
+                            <td>juan@gmail.com</td>
+                            <td>
+                                <button class="btn-icon btn-edit"><i class="ph ph-note-pencil"></i></button>
+                                <button class="btn-icon btn-delete"><i class="ph ph-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>11231456</td>
+                            <td>Teresa</td>
+                            <td>3145673489</td>
+                            <td>tere@gmail.com</td>
+                            <td>
+                                <button class="btn-icon btn-edit"><i class="ph ph-note-pencil"></i></button>
+                                <button class="btn-icon btn-delete"><i class="ph ph-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>10456787</td>
+                            <td>María</td>
+                            <td>321546789</td>
+                            <td>maria@gmail.com</td>
+                            <td>
+                                <button class="btn-icon btn-edit"><i class="ph ph-note-pencil"></i></button>
+                                <button class="btn-icon btn-delete"><i class="ph ph-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>13456789</td>
+                            <td>David</td>
+                            <td>3226736543</td>
+                            <td>david@gmail.com</td>
+                            <td>
+                                <button class="btn-icon btn-edit"><i class="ph ph-note-pencil"></i></button>
+                                <button class="btn-icon btn-delete"><i class="ph ph-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>10876453</td>
+                            <td>José</td>
+                            <td>321456789</td>
+                            <td>jose@gmail.com</td>
+                            <td>
+                                <button class="btn-icon btn-edit"><i class="ph ph-note-pencil"></i></button>
+                                <button class="btn-icon btn-delete"><i class="ph ph-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="table-footer">
+                    <div>Mostrando 1 a 4 de 56 clientes</div>
+                    <div class="pagination">
+                        <button class="active">1</button>
+                        <button>2</button>
+                        <button>3</button>
+                        <button>....</button>
+                        <button>14</button>
+                        <button>&gt;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROTOTIPO 6: INVENTARIO -->
+            <section id="view-inventario" class="hidden">
+                <div class="view-header">
+                    <div class="view-title">Inventario &gt; <span>lista</span></div>
+                </div>
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar producto....">
+                    <i class="ph ph-magnifying-glass"></i>
+                </div>
+                <table class="custom-table">
+                    <thead>
+                        <tr>
+                            <th>codigo</th>
+                            <th>Producto</th>
+                            <th>Categoria</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>P001</td>
+                            <td>Arroz premium</td>
+                            <td>Grano</td>
+                            <td>$ 3.000</td>
+                            <td>25</td>
+                            <td class="status-active">Disponible</td>
+                        </tr>
+                        <tr>
+                            <td>P002</td>
+                            <td>Leche entera</td>
+                            <td>Lácteos</td>
+                            <td>$ 2.500</td>
+                            <td>5</td>
+                            <td class="status-low">Stock bajo</td>
+                        </tr>
+                        <tr>
+                            <td>P003</td>
+                            <td>Gaseosa 1.5L</td>
+                            <td>Bebidas</td>
+                            <td>$ 3.500</td>
+                            <td>30</td>
+                            <td class="status-active">Disponible</td>
+                        </tr>
+                        <tr>
+                            <td>P004</td>
+                            <td>Aceite 1L</td>
+                            <td>Cocina</td>
+                            <td>$ 5.000</td>
+                            <td>2</td>
+                            <td class="status-low">Stock bajo</td>
+                        </tr>
+                        <tr>
+                            <td>P005</td>
+                            <td>Pan tajado</td>
+                            <td>Panaderia</td>
+                            <td>$ 2.200</td>
+                            <td>15</td>
+                            <td class="status-active">Disponible</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="inventory-legend">
+                    <div class="legend-item"><span class="dot dot-green"></span> Disponible</div>
+                    <div class="legend-item"><span class="dot dot-yellow"></span> Stock bajo</div>
+                    <div class="legend-item"><span class="dot dot-red"></span> Agotado</div>
+                </div>
+            </section>
+
+            <!-- PROTOTIPO 5: VENTAS / CAJA -->
+            <section id="view-caja" class="hidden">
+                <div class="pos-container">
+                    <div class="pos-left">
+                        <div>
+                            <h3>Cliente</h3>
+                            <div class="form-group" style="margin-top:0.5rem;">
+                                <label>Documento</label>
+                                <input type="text" style="width: 120px;">
+                            </div>
+                            <div class="form-group">
+                                <label>Nombre</label>
+                                <input type="text">
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 1rem;">
+                            <h3>Metodo de pago</h3>
+                            <div class="form-group" style="margin-top:0.5rem;">
+                                <select style="width: 100%; padding: 0.5rem;">
+                                    <option>Efectivo</option>
+                                    <option>Tarjeta</option>
+                                    <option>Transferencia</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="pos-actions">
+                            <button class="btn-action" onclick="alert('Venta realizada exitosamente')">Registrar venta</button>
+                            <button class="btn-outline">Cancelar</button>
+                            <button class="btn-outline">Limpiar</button>
+                        </div>
+                    </div>
+
+                    <div class="pos-right">
+                        <h3>Productos</h3>
+                        <table class="custom-table" style="margin-top:0.5rem;">
+                            <thead>
+                                <tr>
+                                    <th>Codigo</th>
+                                    <th>Producto</th>
+                                    <th>Precio</th>
+                                    <th>Cant.</th>
+                                    <th>Total</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>P001</td>
+                                    <td>Arroz premium</td>
+                                    <td>$ 3.000</td>
+                                    <td>2</td>
+                                    <td>$ 6.000</td>
+                                    <td><button class="btn-icon btn-delete"><i class="ph ph-trash"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>P003</td>
+                                    <td>Gaseosa 1.5L</td>
+                                    <td>$ 3.500</td>
+                                    <td>1</td>
+                                    <td>$ 3.500</td>
+                                    <td><button class="btn-icon btn-delete"><i class="ph ph-trash"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <button class="btn-action" style="align-self: flex-start;" onclick="alert('Añadir Item')">+ Agregar Producto</button>
+
+                        <div style="width: 220px; align-self: flex-end;">
+                            <table class="pos-totals-table">
+                                <tr>
+                                    <td>Subtotal</td>
+                                    <td>$ 9.500</td>
+                                </tr>
+                                <tr>
+                                    <td>Descuento</td>
+                                    <td>$ 500</td>
+                                </tr>
+                                <tr>
+                                    <td>total</td>
+                                    <td><strong>$ 9.000</strong></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROTOTIPO 7: CIERRE DE CAJA -->
+            <section id="view-cierre" class="hidden">
+                <div class="view-header">
+                    <div class="view-title">Caja &gt; <span>cierre</span></div>
+                </div>
+                <div class="cierre-grid">
+                    <div class="cierre-info">
+                        <div class="cierre-row">
+                            <span>Total ventas</span>
+                            <strong>$ 450.000</strong>
+                        </div>
+                        <div class="cierre-row">
+                            <span>Efectivo</span>
+                            <span>$ 300.000</span>
+                        </div>
+                        <div class="cierre-row">
+                            <span>Tarjeta</span>
+                            <span>$ 120.000</span>
+                        </div>
+                        <div class="cierre-row">
+                            <span>Transferencia</span>
+                            <span>$ 30.000</span>
+                        </div>
+                        <div class="cierre-row bold">
+                            <span>Total recaudado</span>
+                            <span>$ 450.000</span>
+                        </div>
+                        <div class="cierre-row">
+                            <span>Diferencia</span>
+                            <span>$0</span>
+                        </div>
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label>Obsevaciones</label>
+                            <input type="text" value="Cierre sin novedades">
+                        </div>
+                        <div class="pos-actions" style="margin-top:1rem;">
+                            <button class="btn-action" onclick="alert('Cierre realizado con éxito')">Realizar cierre</button>
+                            <button class="btn-outline" onclick="window.print()">Imprimir reporte</button>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="cierre-row">
+                            <span>Fecha</span>
+                            <span>22/08/2026</span>
+                        </div>
+                        <div class="cierre-row">
+                            <span>Usuario</span>
+                            <span>Administrador</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+</body>
+</html>
